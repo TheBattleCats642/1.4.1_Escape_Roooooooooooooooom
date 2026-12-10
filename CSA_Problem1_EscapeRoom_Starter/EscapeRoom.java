@@ -67,16 +67,51 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
 	  /* Your code here */
-    
+      // reset move distance each turn and read the player's command
+      px = 0;
+      py = 0;
+      System.out.println("Please enter '?' if you need help");
+      String action = UserInput.getLine();
       
+      // set x or y step size for single-space directional moves
+      if (action.equals("right") || action.equals("r")) {
+        px = m;
+      }
+      else if (action.equals("left") || action.equals("l")) {
+        px = -m;
+      }
+      else if (action.equals("up") || action.equals("u")) {
+        py = -m;
+      }
+      else if (action.equals("down") || action.equals("d")) {
+        py = m;
+      }
+      // show all available commands
+      else if (action.equals("help") || action.equals("?")) {
+        System.out.println("Valid commands: right (r), left (l), up (u), down (d),");
+        System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd),");
+        System.out.println("pickup (p), replay, quit (q), help (?)");
+      }
+      // exit the game loop when the player quits
+      else if (action.equals("quit") || action.equals("q")) {
+        play = false;
+      }
+        // Abhiru add jumps, pickup, and replay
+
+
+      // deduct 5 points if the user types an unrecognized command
+      else {
+        System.out.println("Invalid command! -5 points.");
+        score -= 5;
+        System.out.println("score=" + score);
+      }
+
+      // move the player if a direction was chosen and update the running score
+      if (px != 0 || py != 0) {
+        score += game.movePlayer(px, py);
+        System.out.println("score=" + score);
+      }
     }
-
-  
-
-    score += game.endGame();
-
-    System.out.println("score=" + score);
-    System.out.println("steps=" + game.getSteps());
   }
 }
 
